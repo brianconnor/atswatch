@@ -56,14 +56,21 @@ catches `"Toronto, ON"` without touching `"Ontario, California"`.
 
 ```powershell
 dotnet build -c Release
+
+# The curated lists are gitignored. Start from the shipped examples:
+Copy-Item companies.example.csv companies.csv
+Copy-Item slugs.example.txt slugs.txt
+
 dotnet run -- discover --slugs slugs.txt --out discovered.csv
-# review discovered.csv, fix any row tagged CHECK NAME, append the good rows to companies.example.csv
+# review discovered.csv, fix any row tagged CHECK NAME, append the good rows to companies.csv
 dotnet run -- watch
 ```
 
-`companies.example.csv` ships with 26 boards already curated from a real `discover` run, so you can
-go straight to `watch`. Edit the copy in the **project root**, not the one in
-`bin\Debug\net8.0\` — the build copies the project-root file over it on every run.
+`companies.example.csv` ships with eight boards spanning all three platforms, enough to
+show the schema and prove a `watch` run end to end. Curating the real list is the actual
+work: `companies.csv` and `slugs.txt` are gitignored, because a target list is personal.
+Edit the copies in the **project root**, not the ones in `bin\Debug\net8.0\` — the build
+copies the project-root files over them on every run.
 
 `discover` probes every slug against all three platforms. A 404 just means "not this ATS",
 so guessing slugs costs nothing. ~3 requests per slug at 1.1s spacing — 100 slugs is about
@@ -75,7 +82,7 @@ genuinely new postings on every run after. `--all` re-prints everything currentl
 ## Scheduling it
 
 **Always pass `--data`.** Without it, paths default to the exe's own folder, so the Release
-build keeps a different `atswatch.db` and a different `companies.example.csv` than your `dotnet run`
+build keeps a different `atswatch.db` and a different `companies.csv` than your `dotnet run`
 Debug runs — a scheduled task then re-seeds history, reports every posting as new, and does
 it using whatever config was current the last time you built Release.
 
@@ -152,8 +159,9 @@ simply are not posting senior remote .NET work.
 The lesson is about the target list, not the code. Vertical adjacency predicted
 _relevance_ but not _availability_ — the regtech boards are small and mostly sales reqs,
 and the fintech ones are NYC-onsite shops. The axis that matters is **remote-first and/or
-a large .NET estate**, which selects completely different companies. `slugs-round2.txt`
-is built on that axis; the tail of `companies.example.csv` records what was removed and why.
+a large .NET estate**, which selects completely different companies — tooling vendors whose
+own product is .NET, and shops that are remote-first by charter. `slugs.example.txt` is
+grouped on that axis.
 
 ### SQL Server roles (added 2026-10-12)
 
@@ -216,7 +224,7 @@ instead of just getting fiddled with.
   `\.NET`/`dotnet`/`C#`/`Backend` carry it — you will lose some real ones.
 - **Aggregators pollute the results.** `jobgether`, `bairesdev` and similar are brokers, not
   employers — a posting of theirs tells you nothing about who is actually hiring. Keep them
-  out of `companies.example.csv`.
+  out of `companies.csv`.
 - **Greenhouse `?content=false`** keeps responses small. Flip to `true` if you want to grep
   descriptions for "C#" where the title does not say it — but note the content field is
   HTML-escaped and needs unescaping before parsing.
