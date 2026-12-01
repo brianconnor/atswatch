@@ -1,0 +1,59 @@
+# --- Build output ---
+bin/
+obj/
+*.user
+*.suo
+
+# --- Visual Studio local state ---
+.vs/
+
+# --- Runtime data: regenerable, and it changes on every run ---
+# atswatch.db is the posting history. Local state, not source — and committing it
+# would mean every run shows up as a diff.
+atswatch.db
+atswatch.db-shm
+atswatch.db-wal
+
+# digests/ is the daily output of `watch`. One file per day, regenerable.
+digests/
+
+# `discover` output. Rows get hand-reviewed and merged into companies.csv, which
+# IS committed; the raw probe output is throwaway.
+discovered*.csv
+
+# --- Python bytecode from the tools/ harness ---
+# grade.py and regex_check.py import real_titles.py, which leaves a .pyc behind
+# on every run.
+__pycache__/
+*.py[cod]
+
+# --- Manual backups ---
+# Created before editing config.json / companies.csv. Useful locally, noise in git.
+*.bak-*
+
+# --- The real company list: NOT source, and NOT for anyone else's eyes ---
+# companies.csv carries per-company notes, candid evaluations, and which roles are
+# under active evaluation. companies.example.csv ships in its place and shows the
+# schema. Keep it this way: this repo is public.
+companies.csv
+
+# Same reasoning for the candidate slug lists: a target list is personal, and these
+# carry notes about why each company is on it. slugs.example.txt ships instead.
+slugs.txt
+slugs-round2.txt
+
+# --- Personal job-search data: NOT source, and NOT for anyone else's eyes ---
+# JOB_SEARCH.txt holds recruiter addresses, salary figures and private notes on
+# companies being applied to. This repo is a portfolio candidate, so this file
+# must never travel with it. Better still, move it out of the repo entirely.
+JOB_SEARCH.txt
+JOB_SEARCH.txt.bak-*
+
+# --- What IS committed, and why ---
+# *.cs, *.csproj, *.sln   the application
+# CLAUDE.md               repository instructions for coding agents
+# README.md               how it works
+# config.json             the filter. The most valuable text in the repo.
+# companies.csv           the boards being polled, with notes on each
+# slugs.txt               input list for `discover`
+# tools/                  the Python calibration harness that grades config.json

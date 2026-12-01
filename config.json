@@ -1,0 +1,45 @@
+{
+  "titleIncludes": [
+    "\\.NET", "dotnet", "\\bC#", "\\bCSharp",
+    "Backend", "Back-end", "Platform Engineer", "Software Engineer", "Software Architect",
+    "\\bAPIs?\\b", "Integration", "Middleware", "\\bGateway\\b",
+    "(Senior|Sr\\.?|Staff|Principal|Lead)\\s+Engineer\\b", "\\bDeveloper\\b",
+    "\\bSQL\\b", "\\bMSSQL\\b", "Database", "\\bDBA\\b", "Data Warehouse",
+    "\\bSSIS\\b", "\\bSSRS\\b", "\\bSSAS\\b", "\\bETL\\b"
+  ],
+  "titleRequiresSeniority": false,
+  "seniorityPatterns": [ "Senior", "Sr\\.?\\b", "\\bStaff\\b", "Principal", "\\bLead\\b", "Architect" ],
+  "titleExcludes": [
+    "Intern", "Junior", "Jr\\.?\\b", "Graduate", "Apprentice",
+    "Manager", "Director", "Recruiter", "\\bSales\\b", "Front[- ]?end", "Mobile", "QA\\b", "SDET",
+    "\\bin Test\\b", "Consultant", "\\bCounsel\\b", "Specialist",
+    "Business Analyst", "Financial Analyst", "Product Analyst", "Data Analyst",
+    "Marketing Analyst", "Security Analyst", "Operations Analyst", "Research Analyst",
+    "\\bDevOps\\b", "\\bMLOps\\b", "Site Reliability", "\\bSRE\\b",
+    "\\bNetwork\\b", "Infrastructure", "Data Platform",
+    "Analytics Engineer", "Machine Learning", "\\bAI Engineer\\b",
+    "Solutions? Engineer", "Support Engineer",
+    "\\bRust\\b", "\\bGolang\\b", "\\bScala\\b", "\\bRuby\\b", "Salesforce"
+  ],
+  "remoteOnly": true,
+  "remoteLocationPatterns": [ "remote", "anywhere", "distributed", "work from home", "wfh", "virtual" ],
+  "onsiteLocationPatterns": [ "hybrid", "on-?site", "in[- ]office" ],
+  "ambiguousLocationPatterns": [
+    "^\\s*(the\\s+)?united\\s+states\\s*$", "^\\s*u\\.?\\s?s\\.?\\s?a?\\.?\\s*$",
+    "^\\s*north\\s+america\\s*$", "^\\s*(global|worldwide|international)\\s*$",
+    "^\\s*multiple\\s+locations\\s*$", "^\\s*(n/?a|tbd|various)\\s*$"
+  ],
+  "locationExcludes": [
+    "united kingdom", "\\bu\\.?k\\.?\\b", "\\blondon\\b", "\\bscotland\\b", "\\bireland\\b",
+    "\\bcanada\\b", ",\\s*on\\b", "\\btoronto\\b", "\\bvancouver\\b", "\\bmontreal\\b",
+    "\\bindia\\b", "\\bbengaluru\\b", "\\bbangalore\\b", "\\bhyderabad\\b", "\\bpune\\b",
+    "south africa", "\\baustralia\\b", "\\bsingapore\\b", "\\bphilippines\\b",
+    "\\bgermany\\b", "\\bnetherlands\\b", "\\bpoland\\b", "\\bromania\\b", "\\bportugal\\b",
+    "\\bspain\\b", "\\bfrance\\b", "\\bmexico\\b", "\\bbrazil\\b", "\\bcolombia\\b",
+    "\\bisrael\\b", "\\bjapan\\b", "\\bemea\\b", "\\bapac\\b", "\\blatam\\b"
+  ],
+  "allowedCountries": [ "US", "USA", "United States", "United States of America" ],
+  "staleAfterDays": 60,
+  "requestDelayMs": 1100,
+  "maxRetries": 4
+}

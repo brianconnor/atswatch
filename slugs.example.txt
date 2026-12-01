@@ -1,0 +1,31 @@
+# Candidate board slugs to probe with:
+#   dotnet run -- discover --data . --slugs slugs.txt --out discovered.csv
+#
+# Copy this file to slugs.txt and put your own candidates in it. The real list is
+# gitignored, because a target list is personal.
+#
+# A slug is usually the lowercase company name with spaces removed — the segment
+# in a public board URL. These are GUESSES by design: `discover` probes all three
+# platforms for each one, a 404 costs nothing, and a 200 with jobs proves it.
+#
+# One slug per line. Blank lines and # comments are skipped.
+#
+# After the run, review discovered.csv: rows from Lever and Ashby come back as the
+# slug rather than a company name and are tagged CHECK NAME, because neither
+# platform publishes the company name in the board payload. A board that returns
+# 200 with an empty array is stale — drop it instead of polling it daily.
+
+# ---- tooling vendors whose own product is .NET; they hire .NET people by definition
+octopusdeploy
+jetbrains
+devexpress
+redgate
+
+# ---- large regulated estates with a known .NET history
+trimble
+bentleysystems
+
+# ---- remote-first by charter; verify the stack before adding, since a title like
+# ---- "Senior Backend Engineer" says nothing about the language
+gitlab
+zapier

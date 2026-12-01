@@ -1,0 +1,41 @@
+company,ats,token,vertical,notes
+# Example company list. Copy to companies.csv and edit — the real file is
+# gitignored, because a curated target list is personal.
+#
+# Columns
+#   company   display name. Greenhouse publishes the real name in the payload;
+#             Lever and Ashby do not, so for those this value is what gets reported.
+#   ats       greenhouse | lever | ashby
+#   token     the slug in the company's public board URL. For
+#             job-boards.greenhouse.io/zinnia the token is `zinnia`.
+#   vertical  free text, for your own grouping. Not used by the filter.
+#   notes     free text. Quote it if it contains a comma.
+#
+# Blank lines and lines starting with # are skipped.
+#
+# To build your own list, run `discover` against a file of candidate slugs:
+#   dotnet run -- discover --data . --slugs slugs.txt --out discovered.csv
+# then review discovered.csv, fix any row tagged CHECK NAME, and append the
+# live rows here. A board that returns HTTP 200 with an empty array is stale —
+# drop it rather than spending a request a day on it.
+#
+# Pacing: roughly 1.1s between requests, so ~26 boards is a 30-second run.
+
+# ---- Greenhouse
+Carta,Greenhouse,carta,fintech,"cap table and private markets infrastructure"
+Betterment,Greenhouse,betterment,fintech,"registered investment adviser"
+Accela,Greenhouse,accela,govtech,"permitting and licensing for municipalities"
+Nintex,Greenhouse,nintex,enterprise,"workflow and process automation"
+
+# ---- Lever
+Olo,Lever,olo,enterprise,"restaurant ordering platform"
+Everbridge,Lever,everbridge,enterprise,"critical event management"
+
+# ---- Ashby
+Plaid,Ashby,plaid,fintech,"bank data connectivity"
+Modern Treasury,Ashby,moderntreasury,fintech,"payment operations"
+
+# A slug can exist on more than one platform and belong to two different
+# companies — `alloy` is an identity/fraud fintech on Greenhouse and a
+# supply-chain company on Lever. `discover` warns when that happens; confirm
+# which one you meant before adding the row.
