@@ -41,6 +41,8 @@ companies.csv
 # carry notes about why each company is on it. slugs.example.txt ships instead.
 slugs.txt
 slugs-round2.txt
+slugs-sports.txt
+discovered*.csv
 
 # --- Personal job-search data: NOT source, and NOT for anyone else's eyes ---
 # JOB_SEARCH.txt holds recruiter addresses, salary figures and private notes on
@@ -55,5 +57,5 @@ JOB_SEARCH.txt.bak-*
 # README.md               how it works
 # config.json             the filter. The most valuable text in the repo.
 # companies.csv           the boards being polled, with notes on each
-# slugs.txt               input list for `discover`
+# slugs.txt               input list for `discover` (the lists themselves are ignored)
 # tools/                  the Python calibration harness that grades config.json
