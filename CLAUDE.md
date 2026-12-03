@@ -130,9 +130,32 @@ That is why `ambiguousLocationPatterns` exists (`"United States"`, `"Global"`,
 `"Multiple Locations"` and friends) — those are treated as needing a human look
 rather than auto-rejected.
 
-## Not yet a git repo
+## Git: branch, then pull request
 
-There is no `.git` here. Before any substantial change, `git init`, add a
-`.gitignore` covering `bin/`, `obj/`, `.vs/`, `atswatch.db`, `digests/` and the
-`*.bak-*` files, and make a baseline commit. Everything in this file assumes it is
-possible to see a diff and roll back; right now it isn't.
+Public repo: https://github.com/brianconnor/atswatch. `main` is the published
+history and tracks `origin/main`.
+
+**Never commit straight to `main`.** Branch, make the change there, open a pull
+request, merge. That holds even for a one-line fix and even though the maintainer is
+the only reviewer — the PR diff is the record of what changed and why.
+
+```powershell
+git checkout -b fix/short-description
+git add CLAUDE.md config.json
+git commit -m "What changed and why"
+git push -u origin fix/short-description
+```
+
+**Stage files by name. Never `git add -A`.** The curated inputs — `companies.csv`,
+`slugs*.txt`, `discovered*.csv`, `JOB_SEARCH.txt` — are personal and gitignored for
+that reason; `companies.example.csv` and `slugs.example.txt` ship in their place. A
+blanket `git add -A` re-added `companies.csv` into a commit twice during the initial
+publish, because the instruction to untrack it was sitting in a code comment instead
+of in the executable steps. So: **when a new file holds anything personal, put its
+`.gitignore` rule in place BEFORE staging anything**, and verify it with
+`git check-ignore -v <file>`. That is the whole lesson from that incident.
+
+**Agents: do not run git in this repo if your shell cannot delete files.** git
+removes its own `.lock` files as it works, so `commit`, `pull` and `stash` leave
+`.git/*.lock` behind on a no-delete mount, and every later git command then fails
+with "File exists". Report the commands for the maintainer to run instead.
