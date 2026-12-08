@@ -40,9 +40,48 @@ Store.cs        SQLite: postings table (dedupe key) + runs table (history)
 config.json     THE FILTER. Regex include/exclude for titles and locations.
 companies.csv   the boards to poll: company, ats, token, vertical, notes
 atswatch.db     posting history. Deleting it makes everything look new again.
-digests/        digest-YYYY-MM-DD.csv, one per run
-tools/          calibration harness (Python) — see below
+digests/        digest-YYYY-MM-DD.csv, one per run (+ the generated roundup)
+tools/          calibration harness and roundup (Python) — see below
 ```
+
+## Reading the digests
+
+`watch` writes one digest per run, which is the right shape for the poller and the
+wrong shape for a human. Two rules keep that folder usable.
+
+**A run that finds nothing new writes NO FILE.** This is not only tidiness. Before
+2026-12-08 `WriteDigest` ended in an unconditional `File.WriteAllText`, and `report`
+is `fresh` unless `--all` is passed — so a SECOND run on a day that already produced
+a digest overwrote the morning's rows with a bare header and lost them. The guard in
+`Watch` now skips the write when `report.Count == 0` and leaves any existing file
+alone. Do not "simplify" it back into an unconditional write.
+
+**`tools/roundup.py` merges the folder into one page.**
+
+```powershell
+py tools\roundup.py
+```
+
+Writes `digests\roundup.html` (every job, newest posting first, titles hyperlinked,
+with the source file on each row) and `digests\roundup.csv` (the same rows plus a
+`source_file` column, for Google Sheets). Both are regenerated from scratch on every
+run, and `digests/` is already gitignored so neither ever travels with the repo.
+
+The workflow it serves: read the page, follow the links, delete the digest files you
+have finished with, re-run. **The folder is the state.** There is no database, no
+"seen" flag, nothing to keep in sync.
+
+Two things it does deliberately:
+
+- **It globs `digest-*.csv`, never `*.csv`.** It writes `roundup.csv` into the same
+  folder, so a `*.csv` glob would read its own output on the second run and double
+  every row. If digest filenames ever change, change `DIGEST_GLOB` — do not widen it.
+- **`age_days` is recomputed from `posted_at`, not copied.** The stored value was
+  correct the day its digest was written and has drifted since; a req from the
+  November file still claims its November age. The roundup shows the real age today,
+  which is the number that decides whether a posting is worth an afternoon. It is
+  also how the 2024-07-24 req in `digest-2026-11-19.csv` became visible as a req open
+  for well over a year rather than one that looked fresh in its own file.
 
 ---
 
