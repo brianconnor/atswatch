@@ -125,8 +125,30 @@ public static class Program
         Console.WriteLine($"{fetched} postings fetched, {deduped.Count} match your filters, {fresh.Count} NEW"
                           + (failed > 0 ? $"  ({failed} board(s) returned nothing — check those tokens)" : ""));
 
-        WriteDigest(outPath, report.OrderByDescending(p => p.PostedAt ?? DateTimeOffset.MinValue).ToList());
-        Console.WriteLine($"digest -> {outPath}");
+        // A run that finds nothing new writes NO FILE. Two reasons, and the second is
+        // the one that actually matters:
+        //
+        //   1. A header-only digest is noise. It has to be opened and deleted by hand,
+        //      and after a quiet fortnight the folder is mostly empty files.
+        //   2. WriteDigest ends in an unconditional File.WriteAllText. `report` is
+        //      `fresh` unless --all is passed, and `fresh` is empty on any second run
+        //      of the same day because the first run already upserted those rows. So
+        //      running watch twice in one day USED TO OVERWRITE the morning's digest
+        //      with a bare header, losing every posting it had found.
+        //
+        // Skipping the write fixes both. An existing digest for today is left alone.
+        if (report.Count == 0)
+        {
+            Console.WriteLine("no new postings — no digest written"
+                              + (File.Exists(outPath)
+                                 ? $"  ({Path.GetFileName(outPath)} left untouched)"
+                                 : ""));
+        }
+        else
+        {
+            WriteDigest(outPath, report.OrderByDescending(p => p.PostedAt ?? DateTimeOffset.MinValue).ToList());
+            Console.WriteLine($"digest -> {outPath}");
+        }
 
         // Freshest first. A req posted last week is worth an afternoon; one open since
         // January usually is not, so the age is shown rather than buried in the CSV.
