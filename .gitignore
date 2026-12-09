@@ -18,8 +18,10 @@ atswatch.db-wal
 digests/
 
 # `discover` output. Rows get hand-reviewed and merged into companies.csv, which
-# IS committed; the raw probe output is throwaway.
+# IS committed; the raw probe output is throwaway. Same for harvest.csv, the
+# unfiltered dump produced by `watch --config config.harvest.json`.
 discovered*.csv
+harvest*.csv
 
 # --- Python bytecode from the tools/ harness ---
 # grade.py and regex_check.py import real_titles.py, which leaves a .pyc behind
@@ -40,9 +42,7 @@ companies.csv
 # Same reasoning for the candidate slug lists: a target list is personal, and these
 # carry notes about why each company is on it. slugs.example.txt ships instead.
 slugs.txt
-slugs-round2.txt
-slugs-sports.txt
-discovered*.csv
+slugs-*.txt
 
 # --- Personal job-search data: NOT source, and NOT for anyone else's eyes ---
 # JOB_SEARCH.txt holds recruiter addresses, salary figures and private notes on
