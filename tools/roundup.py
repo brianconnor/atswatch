@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 Every job still sitting in digests\, on one page.
 
     py tools\roundup.py

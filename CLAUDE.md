@@ -64,7 +64,8 @@ alone. Do not "simplify" it back into an unconditional write.
 **`tools/roundup.py` merges the folder into one page.**
 
 ```powershell
-py tools\roundup.py
+py tools\roundup.py                  # regenerate the page
+.\run-watch.ps1 -RoundupOnly         # same, via the wrapper, skipping the 80s poll
 ```
 
 Writes `digests\roundup.html` (every job, newest posting first, titles hyperlinked,
@@ -84,6 +85,15 @@ the scheduled task should point at it rather than at `AtsWatch.exe`. It derives 
 paths from `$PSScriptRoot`, so there is no machine-specific path to keep in sync, and
 it treats the roundup as a convenience — a missing `py` warns and still exits 0,
 because a successful poll must not be reported as a failed scheduled task.
+
+**It verifies by timestamp, not by exit code,** and that is not belt-and-braces. On
+this machine `py` resolves to a Microsoft Store app execution alias under
+`WindowsApps` — a zero-length reparse point. Called by name it works; called by
+the absolute path `(Get-Command py).Source` returns, it does nothing and still
+returns 0. An earlier wrapper resolved `.Source` and reported "refreshed" on three
+consecutive runs without once writing the page. So: invoke the interpreter **by
+name**, and prove the work happened by comparing `roundup.html`'s `LastWriteTimeUtc`
+before and after. An exit code from a Store alias is not evidence.
 
 Two things it does deliberately:
 
@@ -153,6 +163,13 @@ are **human decisions** — present the tradeoff, don't resolve it:
 
 ## Hard rules
 
+0. **Keep `run-watch.ps1` to 7-bit ASCII.** PowerShell 5.1 reads a BOM-less file as
+   Windows-1252, not UTF-8. A UTF-8 em-dash arrives as three bytes whose last is
+   `0x94` = U+201D, a right curly quote — and **PowerShell honours curly quotes as
+   string delimiters**. On 2026-12-08 an em-dash inside a `Write-Warning` string
+   terminated that string early, derailed the parse of everything after it, and the
+   roundup step silently stopped running while the script still printed "refreshed".
+   It cost four debugging rounds. Use `--` in any `.ps1` here, never an em-dash.
 1. **Write CSV as UTF-8 with NO byte-order mark.** Use `Enc.Utf8NoBom` in
    `Program.cs`, never `Encoding.UTF8` — that one emits a BOM, and a BOM landing
    mid-file (which is what happens when appending rows from `discovered.csv` to
