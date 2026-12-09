@@ -225,6 +225,28 @@ of in the executable steps. So: **when a new file holds anything personal, put i
 `.gitignore` rule in place BEFORE staging anything**, and verify it with
 `git check-ignore -v <file>`. That is the whole lesson from that incident.
 
+**This repo squash-merges, so a merged branch's commits never appear in `main`.**
+GitHub rewrites them into one new commit. Branching again from the old branch therefore
+builds on a commit that is not in main's history, and the next pull request reports
+"Can't automatically merge" because both sides add the same files from unrelated
+commits. It happened twice on 2026-12-08 -- `chore/harvest-config-and-calibration-lane`
+and then `fix/roundup-wrapper`. **After every merge, before branching again:**
+
+```powershell
+git checkout main
+git pull
+git branch -D <merged-branch>          # -d refuses: a squash merge is not an ancestor
+git push origin --delete <merged-branch>
+```
+
+To recover a branch already built on the wrong base, rebuild it rather than rebase it:
+
+```powershell
+git fetch origin
+git checkout -b <name>-2 origin/main
+git checkout <old-commit> -- <the files>
+```
+
 **Agents: do not run git in this repo if your shell cannot delete files.** git
 removes its own `.lock` files as it works, so `commit`, `pull` and `stash` leave
 `.git/*.lock` behind on a no-delete mount, and every later git command then fails
