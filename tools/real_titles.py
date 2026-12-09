@@ -134,4 +134,34 @@ CASES = [
     ("Principal Application Security Specialist", "Vancouver, British Columbia, Canada", False),
     ("Can't find the role you're looking for?", "Canada", False),
     ("Interested in Applying?", "New York, New York, United States", False),
+
+    # ---------------- the data-engineering lane, added 2026-12-03
+    # Real rows read off FanDuel's board (now in companies.csv) plus the three
+    # bare remote shapes. EVERY data-engineering title drops today: "Data
+    # Engineer" matches no include at all, and Analytics/Data Platform/Data
+    # Infrastructure are actively EXCLUDED. These rows make that measurable
+    # instead of invisible -- grade.py will report them as misses until the
+    # filter changes, which is the point.
+    ("Data Engineer", "Remote - US", True),
+    ("Senior Data Engineer", "Remote", True),
+    ("Staff Data Engineer", "Remote - US", True),
+    # Already passes on the \bAPIs?\b include -- here to pin that it keeps passing.
+    ("Data API Engineer", "Remote - US", True),
+
+    # Real FanDuel rows. All onsite or UK so they drop on LOCATION regardless,
+    # but the title has to survive or the same title at a remote shop is invisible.
+    ("Data Engineer", "Atlanta Office, Atlanta, Georgia, United States", False),
+    ("Analytics Engineer", "Jersey City Office, Jersey City, New Jersey, United States", False),
+    ("Data Platform Engineer", "Edinburgh Office, Edinburgh, Scotland, United Kingdom", False),
+    ("Data API Engineer", "Edinburgh Office, Edinburgh, Scotland, United Kingdom", False),
+    ("Quantitative Software Engineer", "Jersey City Office, Jersey City, New Jersey, United States", False),
+    ("Data Engineering Manager", "Edinburgh / Hybrid, Edinburgh Office", False),
+    ("Infrastructure Engineering Director", "Atlanta, Atlanta Office, New York City", False),
+
+    # Labelled True 2026-12-03. These are no longer hypothetical: PrizePicks has
+    # "Data Platform Engineer @ Remote" live right now, found in the harvest. Both
+    # are blocked by ACTIVE excludes rather than by a missing include, so they stay
+    # misses until those excludes change -- which is the decision they exist to force.
+    ("Data Platform Engineer", "Remote - US", True),
+    ("Analytics Engineer", "Remote - US", True),
 ]

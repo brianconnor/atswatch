@@ -1,0 +1,83 @@
+{
+  "titleIncludes": [
+    "."
+  ],
+  "titleRequiresSeniority": false,
+  "seniorityPatterns": [
+    "Senior",
+    "Sr\\.?\\b",
+    "\\bStaff\\b",
+    "Principal",
+    "\\bLead\\b",
+    "Architect"
+  ],
+  "titleExcludes": [],
+  "remoteOnly": true,
+  "remoteLocationPatterns": [
+    "remote",
+    "anywhere",
+    "distributed",
+    "work from home",
+    "wfh",
+    "virtual"
+  ],
+  "onsiteLocationPatterns": [
+    "hybrid",
+    "on-?site",
+    "in[- ]office"
+  ],
+  "ambiguousLocationPatterns": [
+    "^\\s*(the\\s+)?united\\s+states\\s*$",
+    "^\\s*u\\.?\\s?s\\.?\\s?a?\\.?\\s*$",
+    "^\\s*north\\s+america\\s*$",
+    "^\\s*(global|worldwide|international)\\s*$",
+    "^\\s*multiple\\s+locations\\s*$",
+    "^\\s*(n/?a|tbd|various)\\s*$"
+  ],
+  "locationExcludes": [
+    "united kingdom",
+    "\\bu\\.?k\\.?\\b",
+    "\\blondon\\b",
+    "\\bscotland\\b",
+    "\\bireland\\b",
+    "\\bcanada\\b",
+    ",\\s*on\\b",
+    "\\btoronto\\b",
+    "\\bvancouver\\b",
+    "\\bmontreal\\b",
+    "\\bindia\\b",
+    "\\bbengaluru\\b",
+    "\\bbangalore\\b",
+    "\\bhyderabad\\b",
+    "\\bpune\\b",
+    "south africa",
+    "\\baustralia\\b",
+    "\\bsingapore\\b",
+    "\\bphilippines\\b",
+    "\\bgermany\\b",
+    "\\bnetherlands\\b",
+    "\\bpoland\\b",
+    "\\bromania\\b",
+    "\\bportugal\\b",
+    "\\bspain\\b",
+    "\\bfrance\\b",
+    "\\bmexico\\b",
+    "\\bbrazil\\b",
+    "\\bcolombia\\b",
+    "\\bisrael\\b",
+    "\\bjapan\\b",
+    "\\bemea\\b",
+    "\\bapac\\b",
+    "\\blatam\\b"
+  ],
+  "allowedCountries": [
+    "US",
+    "USA",
+    "United States",
+    "United States of America"
+  ],
+  "staleAfterDays": 60,
+  "requestDelayMs": 1100,
+  "maxRetries": 4,
+  "_purpose": "HARVEST ONLY - not the live filter. titleIncludes is wide open and titleExcludes is empty so every title the boards publish comes through; all location logic is unchanged. Use with: watch --config config.harvest.json --all --out harvest.csv  to see what the real filter REJECTS, so real titles can be labelled in tools/real_titles.py. You cannot label what you never see."
+}
