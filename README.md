@@ -86,18 +86,45 @@ build keeps a different `atswatch.db` and a different `companies.csv` than your 
 Debug runs — a scheduled task then re-seeds history, reports every posting as new, and does
 it using whatever config was current the last time you built Release.
 
+Point the task at `run-watch.ps1` rather than at the exe. It polls, then regenerates the
+roundup (below), and it takes `--data` from its own location so there is no machine path
+to keep in sync:
+
 ```powershell
-$exe = "C:\Projects\AtsWatch\bin\Release\net8.0\AtsWatch.exe"
+$ps1 = "C:\Projects\AtsWatch\run-watch.ps1"
 schtasks /Create /SC DAILY /ST 06:50 /TN "AtsWatch" `
-  /TR "'$exe' watch --data C:\Projects\AtsWatch"
+  /TR "powershell -NoProfile -ExecutionPolicy Bypass -File '$ps1'"
 ```
 
-Digests land in `C:\Projects\AtsWatch\digests\digest-YYYY-MM-DD.csv`, dated so nothing
-overwrites. The database sits at `C:\Projects\AtsWatch\atswatch.db`, shared with your
-manual runs — so test with `dotnet run -- watch --data C:\Projects\AtsWatch` too, or you
-will be looking at two different histories without realising it.
+The database sits at `C:\Projects\AtsWatch\atswatch.db`, shared with your manual runs — so
+test with `dotnet run -- watch --data C:\Projects\AtsWatch` too, or you will be looking at
+two different histories without realising it.
 
-Then your morning routine is opening one CSV with, on a typical day, between zero and five rows.
+## Reading what it finds
+
+A run that finds nothing new **writes no file**. A folder of header-only CSVs is noise, and
+there is a sharper reason: `WriteDigest` overwrites unconditionally, so a second run on a day
+that already produced a digest would otherwise replace that morning's rows with a bare header.
+
+Digests that do get written land in `digests\digest-YYYY-MM-DD.csv`. Rather than opening each
+one, merge them:
+
+```powershell
+py tools\roundup.py
+```
+
+That writes `digests\roundup.html` — every job across every digest still in the folder, newest
+posting first, titles hyperlinked, with the source file on each row — and `roundup.csv` with the
+same rows plus a `source_file` column. `run-watch.ps1` does this for you after each poll.
+
+Two details that earn their keep. It globs `digest-*.csv` and never `*.csv`, because it writes
+`roundup.csv` into that same folder and a wider glob would read its own output and double every
+row. And `age_days` is **recomputed** from `posted_at` rather than copied, since the stored value
+was only correct on the day its digest was written — which is how a req posted 867 days ago
+stopped looking fresh inside its own file.
+
+Then the routine is: open one page, follow the links worth following, delete the digests you have
+finished with, and the next roundup reflects that. The folder is the state.
 
 ## Tuning
 

@@ -17,6 +17,10 @@ C# / .NET 8, `Nullable` and `ImplicitUsings` enabled, single dependency
 ```powershell
 dotnet run -- watch --data C:\Projects\AtsWatch
 dotnet run -- discover --data C:\Projects\AtsWatch --slugs slugs.txt --out discovered.csv
+
+.\run-watch.ps1              # poll, then refresh the roundup — what the schedule runs
+.\run-watch.ps1 -All         # same, but report every match rather than only new ones
+py tools\roundup.py          # refresh the roundup on its own
 ```
 
 **Always pass `--data C:\Projects\AtsWatch`.** This is the one real footgun in the
@@ -42,6 +46,7 @@ companies.csv   the boards to poll: company, ats, token, vertical, notes
 atswatch.db     posting history. Deleting it makes everything look new again.
 digests/        digest-YYYY-MM-DD.csv, one per run (+ the generated roundup)
 tools/          calibration harness and roundup (Python) — see below
+run-watch.ps1   poll + refresh the roundup; point the scheduled task at THIS
 ```
 
 ## Reading the digests
@@ -70,6 +75,15 @@ run, and `digests/` is already gitignored so neither ever travels with the repo.
 The workflow it serves: read the page, follow the links, delete the digest files you
 have finished with, re-run. **The folder is the state.** There is no database, no
 "seen" flag, nothing to keep in sync.
+
+**Nothing refreshes the roundup on its own.** `watch` knows nothing about Python, by
+design, so the page goes stale two ways: new digests do not appear, and `age_days`
+drifts by a day every day — which defeats the recomputation that is the column's
+whole point. `run-watch.ps1` is the fix: it runs the poll and then the roundup, and
+the scheduled task should point at it rather than at `AtsWatch.exe`. It derives its
+paths from `$PSScriptRoot`, so there is no machine-specific path to keep in sync, and
+it treats the roundup as a convenience — a missing `py` warns and still exits 0,
+because a successful poll must not be reported as a failed scheduled task.
 
 Two things it does deliberately:
 
